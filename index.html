@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+    html {
+            scroll-behavior: smooth;
+        }
+        body {
+            margin: 0;
+            background-color: aqua;
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background-color: #55cddd;
+            color: white;
+            padding: 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 2000px;
+            margin: 0 auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+        nav {
+            margin-top: 10px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #ffeb3b;
+        }
+        main {
+            flex: 1;
+            padding: 120px 20px 20px;
+            text-align: center;
+        }
+        h1 {
+            color: rgb(0, 0, 0);
+        }
+        h2 {
+            text-align: center;
+            color: #000000;
+        }
+        p {
+            color: #003366;
+        }
+        table {
+            margin: 0 auto;
+            border-collapse: collapse;
+            background-color: #e0f7fa;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        table, th, td {
+            border: 2px solid #333;
+        }
+        th, td {
+            padding: 10px 20px;
+        }
+        /* ======= Фото ======= */
+        img {
+            display: block;
+            margin: 0 auto;
+            width: 350px;
+            height: 350px;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        img:hover {
+           transform: scale(1.05); 
+        }
+        .image-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;  /* відстань між фото */
+            flex-wrap: wrap;  /* щоб гарно переносилися на мобільних */
+            margin-top: 20px;
+        }
+        .image-row img {
+            width: 320px;
+            height: 320px;
+            border-radius: 12px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .image-row img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ======= Нові секції ======= */
+        section {
+            margin-top: 50px;
+            padding: 20px;
+        }
+
+        ul {
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        /* Друзі Боба */
+        .friends-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .friend-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            width: 220px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .friend-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+        }
+        .friend-card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+        .friend-card h3 {
+            color: #00796b;
+        }
+
+        /* ======= Footer ======= */
+        footer {
+        background: linear-gradient(180deg, #0b6f7c, #4594ee);
+        color: white;
+        padding: 40px 20px 20px;
+        font-size: 15px;
+        box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.3);
+        border-top: 4px solid #81c784;
+        }
+
+        .footer-container {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 30px;
+        max-width: 1300px;
+        margin: 0 auto;
+        text-align: left;
+        }
+
+        .footer-column {
+        flex: 1 1 220px;
+        min-width: 220px;
+        padding: 10px;
+        }
+
+        .footer-column h3 {
+        color: #ffeb3b;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        }
+
+        .footer-column ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        }
+
+        .footer-column li {
+        margin-bottom: 10px;
+        transition: transform 0.3s, color 0.3s;
+        }
+
+        .footer-column li:hover {
+        transform: translateX(5px);
+        color: #ffeb3b;
+        }
+
+        .footer-column a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+        color: #ffeb3b;
+        }
+
+        /* Соцмережі */
+        .social-links a {
+        display: inline-block;
+        margin-right: 10px;
+        padding: 6px 10px;
+        border-radius: 6px;
+        background-color: rgba(255, 255, 255, 0.15);
+        transition: background 0.3s, transform 0.3s;
+        }
+
+        .social-links a:hover {
+        background-color: #ffeb3b;
+        color: #2e7d32;
+        transform: translateY(-3px);
+        }
+
+        /* Копірайт */
+        footer .copyright {
+        margin-top: 10px;
+        font-size: 13px;
+        color: #c8e6c9;
+        }
+
+        /* ======= Головне фото ======= */
+        .hero-image {
+            position: relative;
+            width: 100%;
+            height: 1000px;
+            overflow: hidden;
+            margin-top: 25px; /* щоб не заходило під header */
+        }
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* обрізає фото красиво по висоті */
+            filter: brightness(85%);
+        }
+        .hero-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+            text-align: center;
+            font-size: 28px;
+            background: rgba(132, 196, 204, 0.3);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        /* ======= Адаптивність ======= */
+        @media (max-width: 700px) {
+            img {
+                width: 90%;
+                height: auto;
+            }
+            .friends-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+            .hero-image {
+                height: 220px;
+            }
+            .hero-text {
+                font-size: 20px;
+                padding: 5px 10px;
+            }
+        }
+</style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+        <h3>Sally face</h3>
+        <nav>
+            <a href="#top" title="Головна">Головна</a>
+             <a href="dee.html" title="Про сайт">Про сайт</a>
+             <a href="#facts" title="цікаві факти">цікаві факти</a>
+              <a href="#contact" title="Контакти">Контакти</a>
+        </nav>
+        </div>
+    </header>
+<main>
+
+    <div class="hero-image">
+        <img src="s.jpg" alt="">
+        <div class="hero-text">
+            <h2 style="color: rgb(6, 0, 39);">ласкаво просимо у світ Sally Face</h2>
+        
+        </div>
+    </div>
+
+
+    <h2>Характеристика персонажа</h2>
+    <table>
+        <tr>
+            <th>Тип</th>
+            <td>Людина</td>
+        </tr>
+        <tr>
+            <th>Стать</th>
+            <td>Чоловіча</td>
+        </tr>
+        <tr>
+            <th>Характер</th>
+            <td>Сором'язливий, Допитливий, Розумний</td>
+        </tr>
+        <tr>
+            <th>Друзі</th>
+            <td>Larry Jonson, cat Gizmo, Ashly</td>
+        </tr>
+    </table>
+
+    <h2>Фото персонажа</h2>
+    <div class="image-row">
+        <img src="images.jpg" alt="">
+        <img src="Sal_Adult_Sprite.webp" alt="">
+        <img src="rr.webp" alt=""> 
+    </div> 
+
+    <h1>про персонажа</h1>
+    <p>Sally Face — пригодницька інді-гра з елементами хоррору та детективу, розроблена американським геймдизайнером 
+        Стівом Габрі (він же Portable Moose). Гра розповідає про хлопчика на ім'я Сал Фішер (також відомого як Саллі-Кромсалі),
+         який носить протез на обличчі і разом з друзями розслідує вбивства, скоєні в місті Нокфелл. 
+         Гра складається з п'яти епізодів, випущених в період з 2016 по 2019 роки. У 2021 році гра була випущена на Nintendo Switch, 
+         а в 2022 році - на PlayStation 4 і Xbox One.
+    </p>
+
+<section id="facts">
+    <h2>цікаві факти про персонажа</h2>
+    <ul style="box-shadow: 0 4px 8px #c8e6c9; background: #55cddd;">
+        <li>Саллі Фішер, протагоніст гри "Sally Face", носить протез через трагічний інцидент у дитинстві, 
+            який забрав життя його матері та залишив шрами на обличчі.</li>
+        <li>Походження: Він родом з Північного Нью-Джерсі, і хоча його акцент здається незначним, він є специфічним. </li>
+        <li>Розробка: Гра створювалася п'ять років на двигуні Unity. </li>
+        <li>Натхнення: Основні джерела натхнення для Стіва Габрі – це мультфільми 1990-х років (такі як "Черепашки-ніндзя",
+             "Шоу Рена та Стимпі", "Ей, Арнольд!")
+             та нічні кошмари.</li>
+    </ul>
+</section>
+
+
+
+
+
+</main>
+
+<footer id="contact">
+   <div class="footer-container"> 
+        <div class="footer-column">
+            <h3>контакти</h3>
+            <p>Україна</p>
+            <p>+380 50 789 28 01</p>
+            <p>sallycromsaly@gmail.com</p>
+        </div>
+
+        <div class="footer-column">
+            <h3>по сайт</h3>
+            <p>джерело-гра Sally face</p>
+            <p>автор-марго</p>
+        </div>
+
+   </div>  
+</footer>
+
+</body>
+</html>
